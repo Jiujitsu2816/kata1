@@ -1,7 +1,5 @@
 # Kata 1 – Familiarización con IntelliJ IDEA y flujo básico de Git
 
-<!-- Antes de subir este README: sustituye todo lo marcado con TODO y borra estos comentarios. -->
-
 **Rama final evaluable:** `master` · **Rama de trabajo:** `develop`
 
 ## Objetivo
@@ -16,18 +14,17 @@ El microproyecto modela una persona y calcula su edad a partir de la fecha de na
 
 | Herramienta | Versión |
 |---|---|
-| JDK | **25 o superior** (se usa `static void main` sin `public`, disponible desde JDK 25) |
-| Maven | 3.9 o superior (o ejecutar directamente desde IntelliJ) |
+| JDK | **25 o superior** (`maven.compiler.release` = 25) |
+| Maven | 3.9 o superior (o el Maven integrado de IntelliJ) |
 | Dependencias | Ninguna en ejecución; JUnit 5 para las pruebas |
 
-> Nota de entorno: <!-- TODO: si tuviste algún problema configurando el JDK en IntelliJ, cuéntalo aquí
-> (por ejemplo, que el proyecto venía configurado con openjdk-27 y lo cambiaste a JDK 25 en
-> File → Project Structure → Project SDK). -->
+> Nota de entorno: el proyecto venía configurado con openjdk-27; lo cambié a JDK 25 en
+> File → Project Structure → Project SDK y lo fijé en el `pom.xml`.
 
 ## Compilar y ejecutar
 
 Desde IntelliJ: abrir la carpeta del repositorio (detecta el `pom.xml`), abrir `Main` y pulsar
-**Run** (*Ctrl+Shift+F10* / *⌃⇧R*).
+**Run** (*Ctrl+Shift+F10*).
 
 Desde la terminal:
 
@@ -35,7 +32,7 @@ Desde la terminal:
 mvn compile exec:java
 ```
 
-Salida esperada (la edad depende del día en que se ejecute):
+Salida (la edad depende del día en que se ejecute):
 
 ```text
 Nombre: Carlos
@@ -49,6 +46,9 @@ Edad: 21
 src/main/java/software/ulpgc/katas/
 ├── Person.java   Clase de dominio (record): nombre y fecha de nacimiento; calcula la edad
 └── Main.java     Punto de entrada: crea una persona y muestra sus datos por consola
+
+src/test/java/software/ulpgc/katas/
+└── PersonTest.java
 ```
 
 - **`Person`**: `record Person(String name, LocalDate birthday)`. Sus atributos son privados y
@@ -63,27 +63,33 @@ Paquete base: `software.ulpgc.katas`.
 
 1. Repositorio creado en IntelliJ y publicado en GitHub (`kata1`).
 2. Trabajo en la rama `develop`.
-3. En cada repetición, tres commits como mínimo: **creación**, **implementación** y **limpieza/documentación**.
-4. Integración en `master` con `git merge --no-ff develop` y `git push`.
+3. En cada repetición, commits de **creación**, **implementación** y **limpieza/documentación**.
+4. Integración en `master` con `git merge --no-ff develop` y `git push`; el commit de merge deja
+   visible la integración.
 
 | Repetición | Rama / etiqueta | Commits | Variación |
 |---|---|---|---|
-| 1 | `trie1` | creation, implement | — |
-| 2 | `trie2` | creation, implement | <!-- TODO --> |
-| 3 | `develop` → `master` | Creacion, Implementacion | Formato del constructor en varias líneas |
-| 4 | <!-- TODO: rama de la repetición nueva --> | <!-- TODO --> | <!-- TODO --> |
+| 1 | `trie1`, etiqueta `rep1` | creation, implement | Versión inicial: `getAge()` con `LocalDate.now()` |
+| 2 | `trie2`, etiqueta `rep2` | creation, implement, corrección de sintaxis | Igual que la 1; tenía `public class Main { ]` y no compilaba, corregido en un commit posterior |
+| 3 | `develop` → `master`, etiqueta `rep3` | Creacion, Implementacion, estructura Maven, validación, tests, README | Estructura Maven, validación en el constructor, `ageAt`/`age` y tests |
 
 ## Comprobación desde una copia limpia
 
 ```bash
-git clone https://github.com/Jiujitsu2816/kata1.git /tmp/kata1-limpia
+git clone https://github.com/Jiujitsu2816/kata1.git kata1-limpia
 ```
 
 ```bash
-cd /tmp/kata1-limpia && mvn compile exec:java
+cd kata1-limpia && mvn test && mvn compile exec:java
 ```
 
-<!-- TODO: pega aquí la salida obtenida o una captura. -->
+```text
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in software.ulpgc.katas.PersonTest
+[INFO] BUILD SUCCESS
+Nombre: Carlos
+Nacimiento: 2005-04-15
+Edad: 21
+```
 
 ## Shortcuts practicados
 
@@ -96,26 +102,29 @@ cd /tmp/kata1-limpia && mvn compile exec:java
 | Buscar en todo | Shift Shift | Encontrar clases, ficheros y acciones |
 | Ir a la declaración | Ctrl+B | Navegar al código de un método |
 | Reformatear | Ctrl+Alt+L | Dar formato al código |
-| Autocompletar | Ctrl+Espacio | Completar código |
-
-<!-- TODO: deja solo los que realmente usaste y añade los tuyos. -->
+| Run Anything | Ctrl Ctrl | Lanzar `mvn test` sin tener Maven en el PATH |
 
 ## Verificación
 
-- Pruebas automatizadas (`mvn test`): `PersonTest` comprueba que `ageAt` da 19 el 14-04-2025 (día
-  antes del cumpleaños) y 20 el 15-04-2025, y que el constructor rechaza un nombre vacío y una fecha futura.
+- Pruebas automatizadas (`mvn test`, `PersonTest`): `ageAt` da 19 el 14-04-2025 (día antes del
+  cumpleaños) y 20 el 15-04-2025; el constructor rechaza un nombre vacío, una fecha nula y una fecha futura.
 - Depurador: breakpoint en el constructor de `Person` (se ven `name` y `birthday`) y en `ageAt`
-  (se ve el `Period` calculado). <!-- TODO: captura -->
-- Refactorización: <!-- TODO: qué renombraste con Shift+F6, p. ej. getAge → age -->
-- GitHub: existen las ramas `master` y `develop`. <!-- TODO: captura -->
+  (se ve el `Period` calculado).
+
+
+
+- Refactorización: `getAge()` renombrado a `age()` con Shift+F6; IntelliJ actualizó también la
+  llamada en `Main`.
+- GitHub: existen las ramas `master`, `develop`, `trie1` y `trie2`, y las etiquetas `rep1`–`rep3`.
+
+
 
 ## Vídeo
 
-<!-- TODO: enlace (YouTube no listado o Google Drive), duración máxima 7 minutos. -->
-[Vídeo explicativo](TODO)
+[Vídeo explicativo](PON_AQUI_EL_ENLACE) (máximo 7 minutos)
 
 ## Uso de IA
 
-<!-- TODO: describe con honestidad cómo usaste la IA. Ejemplo: -->
-Usé un asistente de IA (Claude) para revisar la entrega frente a la rúbrica y para redactar este
-README. El código y el flujo Git los he hecho yo y puedo explicarlos.
+Usé Claude para revisar la kata frente a la rúbrica. Me señaló que `trie2` no compilaba, que
+`getAge()` no se podía probar con un resultado fijo, que faltaba validar los datos y que no había
+tests, y me propuso el código y este README. 
