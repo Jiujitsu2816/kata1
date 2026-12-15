@@ -2,7 +2,7 @@ package software.ulpgc.katas;
 
 import java.time.LocalDate;
 
-public class Main { ]
+public class Main {
     static void main() {
         Person person = new Person("Carlos", LocalDate.of(2005, 4, 15));
 
