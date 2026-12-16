@@ -121,7 +121,7 @@ Edad: 21
 
 ## Vídeo
 
-[Vídeo explicativo](PON_AQUI_EL_ENLACE) (máximo 7 minutos)
+[Vídeo explicativo](https://youtu.be/xyB_rYhmj) (máximo 7 minutos)
 
 ## Uso de IA
 
